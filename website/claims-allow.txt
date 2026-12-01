@@ -1,0 +1,6 @@
+# Structural numbers shown on the site that are not results.
+# Publication year of the paper, in the kicker, sources and footer.
+2025
+# Licence version in CC BY 4.0, and the 3 in the font name Source Sans 3.
+4.0
+3

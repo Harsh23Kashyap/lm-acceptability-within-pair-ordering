@@ -1,0 +1,2934 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "private/runs/extension/pythia-14m-deduped-bos.jsonl": "b81bd5e17949e6f69a8424fc9d9885c5e1040e36f0f3d047617a7539f6dbf1a3",
+  "private/runs/extension/pythia-14m-deduped-nobos.jsonl": "0a9cfd28565e519fb4b772aafefaeceb31189be28357f2126b996c674034b511",
+  "private/runs/extension/pythia-70m-bos.jsonl": "9c1cdab75158a43abc1354e395ac39c028c5ce881f3352324bf5d84ada5a3a07",
+  "private/runs/extension/pythia-70m-nobos.jsonl": "5a05609ddd4eb7b83eb0c025be2e14dc66329b064fa6a4f6cf2c36608e0e28f6",
+  "private/runs/extension/pythia-160m-bos.jsonl": "be8ff70ac9e4a86cd982a68ac2abe0dd9f037145db8f62681b1fb7372abe11a1",
+  "private/runs/extension/pythia-160m-nobos.jsonl": "653308c084953b1852df48a227ffa82931db2f2934708850d491667e056d3a08",
+  "private/runs/extension/pythia-410m-bos.jsonl": "7be32907266eebeec5a2dbe730ed41148d8b9d2f6b82cd01d0d742223bbcf962",
+  "private/runs/extension/pythia-410m-nobos.jsonl": "156f0189a0b50ca5fc63c4be0189f3364d38f66844aede0663e73754fe0a2dff",
+  "results/extension/pythia-14m-deduped-bos.json": "025053112961274d2f8412d204c073601b8b6367783ad06732291ef14cfc333f",
+  "results/extension/pythia-14m-deduped-nobos.json": "1338168d4083f7fc3b8fb64ea2f1ab43486ef1fedccc3f38b2cdad2360455f5d",
+  "results/extension/pythia-70m-bos.json": "b4f345cc11314cde5190e810715e4a33c1f6a7193842a62cb87800c037b84f16",
+  "results/extension/pythia-70m-nobos.json": "a295d497d530862eefb3d4a08d24c0ae25fce18e80280307ca60a1246ccf11bf",
+  "results/extension/pythia-160m-bos.json": "c4bf7adbfe67d77e7aa2442a8115a8dd86c2498058ee7088b4c02f0a2aa476c1",
+  "results/extension/pythia-160m-nobos.json": "2f7bc04431626a26c53aaac70d138a0b00a20f1776333c26ec4947f55f6f13b5",
+  "results/extension/pythia-410m-bos.json": "ec97424b988b96ec13ba556ae2edc5ea27e54f5fbe96ddcd69269a45b229363d",
+  "results/extension/pythia-410m-nobos.json": "223591f14e2bca9b92d74090912a4d424a00d7bc09580661e528d2c54acd8cdc",
+  "results/extension/receipts/pythia-14m-deduped-bos.json.gz": "41b4dbe17dad796ec9a7c82a54d48a4c1d54b35eec421ca5359ab52b31825c56",
+  "results/extension/receipts/pythia-14m-deduped-nobos.json.gz": "df38fdbc40481e648dd0abda4739c54003f2edfe4bc7da3e995306689606e56c",
+  "results/extension/receipts/pythia-70m-bos.json.gz": "7563f14444afbfd34ef392772c8c910f9d71ae202a41a93295cff125c1c0bf3c",
+  "results/extension/receipts/pythia-70m-nobos.json.gz": "2ac63c95597646191d755572d413f52c9b22e44ceee36b3b830f17207ae7336c",
+  "results/extension/receipts/pythia-160m-bos.json.gz": "1bfce44581b8ddec6bb24aaa6747ea6bbaec8f89b96922de2e503c6a429c93c2",
+  "results/extension/receipts/pythia-160m-nobos.json.gz": "e583a2bf1cf417ecf80b36d6fed6d8641de976cfb4da3648cd5bb4b1a7dbe889",
+  "results/extension/receipts/pythia-410m-bos.json.gz": "8e618c54e19c9f648c1e79b785baa4812610aa0dc66653dab6eb2da404cfe6af",
+  "results/extension/receipts/pythia-410m-nobos.json.gz": "002c70803bd42c4e85365267cce73e3dbd96dec863de0b07ab7c51c05d6f39d8",
+  "results/extension/endpoint.json": "b58f13b6698fddc43af5a622c99abe0a81178e4335fe15874f0a02e4ef6c8480",
+  "private/runs/extension/sentences.jsonl": "8492025178a70d89cf072e11ea9f69b16f6c1e6c7c6bb98c602bf37bc108366b",
+  "private/data/linguistic_inquiry_data.csv": "67fd46140206ad6ba532c496645a7b56bde0684d37fe696be8a2fd9bf8185130",
+  "PROTOCOL.md": "65a42c5626de9c3cc1be97b356395e120c7c450a901557fd82c5804c4ad3dffe"
+ },
+ "passed": true,
+ "checks_passed": "434 of 434",
+ "tolerances": {
+  "fold_dependent_counts_pairs": 5,
+  "fold_dependent_r": 0.015,
+  "bootstrap_interval_edge": 0.01,
+  "fold_free": "exact (fits within 1e-6 relative, r within 1e-9)"
+ },
+ "checks": [
+  {
+   "name": "ratings CSV sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "67fd46140206ad6ba532c496645a7b56bde0684d37fe696be8a2fd9bf8185130"
+  },
+  {
+   "name": "CSV has 725 pairs",
+   "ok": true,
+   "detail": "725"
+  },
+  {
+   "name": "split by sha256 of example ID mod 5: 601 cohort pairs from 80 examples, 124 slice pairs from 17",
+   "ok": true,
+   "detail": "601/80 cohort, 124/17 slice"
+  },
+  {
+   "name": "sentences.jsonl holds exactly the cohort, good then bad per pair",
+   "ok": true,
+   "detail": "1202 rows, 0 outside the cohort, 0 missing"
+  },
+  {
+   "name": "sentence texts equal the CSV",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no tied pair in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-14m-deduped-bos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "14037 vs 14037"
+  },
+  {
+   "name": "pythia-14m-deduped-bos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "821667edaab2cb38aac634fd1bbda547ecf451f4ea514f47b5a0080be24154fb"
+  },
+  {
+   "name": "pythia-14m-deduped-bos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.187506, \"slor\": 0.153494}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.882, \"gamma\": 24.4659}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 24.0522}, \"morcela_gamma0\": {\"beta\": 0.8105, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 439/601, SLOR 421/601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 436, reported 437"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 51, reported 52"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0058, \"slor\": 0.0012, \"morcela\": -0.0008, \"morcela_beta1\": -0.0003, \"morcela_gamma0\": -0.0011}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 439/601, SLOR 421/601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 439, reported 436"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 52, reported 51"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0078, \"slor\": 0.0124, \"morcela\": 0.0049, \"morcela_beta1\": 0.0033, \"morcela_gamma0\": 0.0128}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 439/601, SLOR 421/601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 438, reported 437"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 53, reported 52"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0037, \"slor\": 0.0007, \"morcela\": 0.0022, \"morcela_beta1\": 0.0032, \"morcela_gamma0\": -0.0001}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 439/601, SLOR 421/601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 437, reported 436"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 52, reported 51"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0028, \"slor\": -0.0011, \"morcela\": -0.0012, \"morcela_beta1\": -0.0014, \"morcela_gamma0\": -0.0015}"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 439/601, SLOR 421/601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 435, reported 437"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 50, reported 52"
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-bos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0025, \"slor\": -0.0021, \"morcela\": 0.0023, \"morcela_beta1\": 0.0025, \"morcela_gamma0\": -0.0053}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "12835 vs 12835"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "821667edaab2cb38aac634fd1bbda547ecf451f4ea514f47b5a0080be24154fb"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.170785, \"slor\": 0.284728}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.891, \"gamma\": 9.33}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 9.2386}, \"morcela_gamma0\": {\"beta\": 0.9182, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 434/601, SLOR 445/601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 451, reported 449"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 26, reported 26"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0058, \"slor\": 0.0009, \"morcela\": -0.0025, \"morcela_beta1\": -0.0018, \"morcela_gamma0\": -0.0007}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 434/601, SLOR 445/601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 449, reported 448"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 26, reported 25"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0079, \"slor\": 0.003, \"morcela\": 0.0024, \"morcela_beta1\": 0.0031, \"morcela_gamma0\": 0.0011}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 434/601, SLOR 445/601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 451, reported 448"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 26, reported 27"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0035, \"slor\": -0.0021, \"morcela\": -0.0011, \"morcela_beta1\": -0.0012, \"morcela_gamma0\": -0.0022}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 434/601, SLOR 445/601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 449, reported 449"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 26, reported 26"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0046, \"slor\": 0.0033, \"morcela\": 0.0029, \"morcela_beta1\": 0.0026, \"morcela_gamma0\": 0.0044}"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 434/601, SLOR 445/601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 450, reported 450"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 25, reported 27"
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-14m-deduped-nobos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0018, \"slor\": 0.0001, \"morcela\": 0.0012, \"morcela_beta1\": 0.0009, \"morcela_gamma0\": 0.0006}"
+  },
+  {
+   "name": "pythia-70m-bos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-70m-bos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "14037 vs 14037"
+  },
+  {
+   "name": "pythia-70m-bos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+  },
+  {
+   "name": "pythia-70m-bos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.247296, \"slor\": 0.371328}"
+  },
+  {
+   "name": "pythia-70m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.849, \"gamma\": 12.6823}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 12.1928}, \"morcela_gamma0\": {\"beta\": 0.9594, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-70m-bos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 500/601, SLOR 488/601"
+  },
+  {
+   "name": "pythia-70m-bos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-70m-bos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 500, reported 498"
+  },
+  {
+   "name": "pythia-70m-bos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 20, reported 18"
+  },
+  {
+   "name": "pythia-70m-bos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0048, \"slor\": -0.0004, \"morcela\": 0.001, \"morcela_beta1\": 0.0011, \"morcela_gamma0\": -0.0008}"
+  },
+  {
+   "name": "pythia-70m-bos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 500/601, SLOR 488/601"
+  },
+  {
+   "name": "pythia-70m-bos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-70m-bos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 500, reported 499"
+  },
+  {
+   "name": "pythia-70m-bos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 20, reported 17"
+  },
+  {
+   "name": "pythia-70m-bos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0075, \"slor\": 0.0055, \"morcela\": 0.0047, \"morcela_beta1\": 0.0045, \"morcela_gamma0\": 0.0049}"
+  },
+  {
+   "name": "pythia-70m-bos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 500/601, SLOR 488/601"
+  },
+  {
+   "name": "pythia-70m-bos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-70m-bos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 501, reported 501"
+  },
+  {
+   "name": "pythia-70m-bos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 19, reported 19"
+  },
+  {
+   "name": "pythia-70m-bos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0024, \"slor\": -0.0025, \"morcela\": -0.0028, \"morcela_beta1\": -0.0021, \"morcela_gamma0\": -0.002}"
+  },
+  {
+   "name": "pythia-70m-bos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 500/601, SLOR 488/601"
+  },
+  {
+   "name": "pythia-70m-bos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-70m-bos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 500, reported 500"
+  },
+  {
+   "name": "pythia-70m-bos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 20, reported 20"
+  },
+  {
+   "name": "pythia-70m-bos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0027, \"slor\": -0.0005, \"morcela\": 0.0016, \"morcela_beta1\": 0.0011, \"morcela_gamma0\": -0.0001}"
+  },
+  {
+   "name": "pythia-70m-bos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 500/601, SLOR 488/601"
+  },
+  {
+   "name": "pythia-70m-bos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-70m-bos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 500, reported 500"
+  },
+  {
+   "name": "pythia-70m-bos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 20, reported 20"
+  },
+  {
+   "name": "pythia-70m-bos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-bos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0007, \"slor\": 0.003, \"morcela\": 0.0013, \"morcela_beta1\": 0.0011, \"morcela_gamma0\": 0.0032}"
+  },
+  {
+   "name": "pythia-70m-nobos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-70m-nobos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "12835 vs 12835"
+  },
+  {
+   "name": "pythia-70m-nobos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15"
+  },
+  {
+   "name": "pythia-70m-nobos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.214749, \"slor\": 0.346249}"
+  },
+  {
+   "name": "pythia-70m-nobos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.8969, \"gamma\": 9.6423}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 9.5551}, \"morcela_gamma0\": {\"beta\": 0.928, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 477/601, SLOR 471/601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 475, reported 475"
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 14, reported 12"
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0042, \"slor\": -0.0005, \"morcela\": -0.0003, \"morcela_beta1\": 0.0001, \"morcela_gamma0\": -0.0019}"
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 477/601, SLOR 471/601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 476, reported 476"
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 13, reported 15"
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0071, \"slor\": 0.0037, \"morcela\": 0.0039, \"morcela_beta1\": 0.0055, \"morcela_gamma0\": 0.0008}"
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 477/601, SLOR 471/601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 477, reported 476"
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 14, reported 13"
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0033, \"slor\": -0.0011, \"morcela\": -0.0014, \"morcela_beta1\": -0.0014, \"morcela_gamma0\": -0.0008}"
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 477/601, SLOR 471/601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 475, reported 474"
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 12, reported 13"
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0036, \"slor\": 0.002, \"morcela\": 0.0019, \"morcela_beta1\": 0.0012, \"morcela_gamma0\": 0.0037}"
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 477/601, SLOR 471/601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 475, reported 477"
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 12, reported 14"
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-70m-nobos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0014, \"slor\": 0.0017, \"morcela\": 0.0002, \"morcela_beta1\": 0.0011, \"morcela_gamma0\": 0.0014}"
+  },
+  {
+   "name": "pythia-160m-bos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-160m-bos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "14037 vs 14037"
+  },
+  {
+   "name": "pythia-160m-bos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "29d2e457a664e41c12c735f20a36dc0956a665f614a54ce5db21a32e75965270"
+  },
+  {
+   "name": "pythia-160m-bos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.285519, \"slor\": 0.417953}"
+  },
+  {
+   "name": "pythia-160m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.7767, \"gamma\": 13.0916}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 12.4113}, \"morcela_gamma0\": {\"beta\": 0.893, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-160m-bos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 502/601, SLOR 498/601"
+  },
+  {
+   "name": "pythia-160m-bos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-160m-bos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 507, reported 507"
+  },
+  {
+   "name": "pythia-160m-bos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 23, reported 23"
+  },
+  {
+   "name": "pythia-160m-bos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0044, \"slor\": -0.0004, \"morcela\": -0.0002, \"morcela_beta1\": 0.0001, \"morcela_gamma0\": -0.0015}"
+  },
+  {
+   "name": "pythia-160m-bos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 502/601, SLOR 498/601"
+  },
+  {
+   "name": "pythia-160m-bos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-160m-bos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 506, reported 506"
+  },
+  {
+   "name": "pythia-160m-bos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 24, reported 24"
+  },
+  {
+   "name": "pythia-160m-bos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0059, \"slor\": 0.0038, \"morcela\": 0.0025, \"morcela_beta1\": 0.0035, \"morcela_gamma0\": 0.0024}"
+  },
+  {
+   "name": "pythia-160m-bos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 502/601, SLOR 498/601"
+  },
+  {
+   "name": "pythia-160m-bos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-160m-bos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 507, reported 508"
+  },
+  {
+   "name": "pythia-160m-bos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 23, reported 22"
+  },
+  {
+   "name": "pythia-160m-bos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0017, \"slor\": -0.0012, \"morcela\": -0.0014, \"morcela_beta1\": -0.0009, \"morcela_gamma0\": -0.0008}"
+  },
+  {
+   "name": "pythia-160m-bos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 502/601, SLOR 498/601"
+  },
+  {
+   "name": "pythia-160m-bos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-160m-bos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 506, reported 507"
+  },
+  {
+   "name": "pythia-160m-bos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 24, reported 23"
+  },
+  {
+   "name": "pythia-160m-bos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0022, \"slor\": -0.0007, \"morcela\": 0.0002, \"morcela_beta1\": -0.0004, \"morcela_gamma0\": -0.0005}"
+  },
+  {
+   "name": "pythia-160m-bos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 502/601, SLOR 498/601"
+  },
+  {
+   "name": "pythia-160m-bos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-160m-bos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 508, reported 507"
+  },
+  {
+   "name": "pythia-160m-bos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 24, reported 23"
+  },
+  {
+   "name": "pythia-160m-bos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-bos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0023, \"slor\": 0.0035, \"morcela\": 0.0008, \"morcela_beta1\": 0.0012, \"morcela_gamma0\": 0.0031}"
+  },
+  {
+   "name": "pythia-160m-nobos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-160m-nobos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "12835 vs 12835"
+  },
+  {
+   "name": "pythia-160m-nobos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "29d2e457a664e41c12c735f20a36dc0956a665f614a54ce5db21a32e75965270"
+  },
+  {
+   "name": "pythia-160m-nobos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.25409, \"slor\": 0.406567}"
+  },
+  {
+   "name": "pythia-160m-nobos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.8277, \"gamma\": 10.0084}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 9.8837}, \"morcela_gamma0\": {\"beta\": 0.8626, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 494/601, SLOR 495/601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 508, reported 508"
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 31, reported 31"
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.004, \"slor\": -0.0001, \"morcela\": -0.0014, \"morcela_beta1\": 0.0005, \"morcela_gamma0\": -0.0017}"
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 494/601, SLOR 495/601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 507, reported 508"
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 30, reported 31"
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0062, \"slor\": 0.0027, \"morcela\": 0.0007, \"morcela_beta1\": 0.0028, \"morcela_gamma0\": 0.0001}"
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 494/601, SLOR 495/601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 508, reported 507"
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 31, reported 30"
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0024, \"slor\": -0.0014, \"morcela\": -0.0025, \"morcela_beta1\": -0.0009, \"morcela_gamma0\": -0.0018}"
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 494/601, SLOR 495/601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 508, reported 509"
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 31, reported 32"
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0034, \"slor\": 0.0019, \"morcela\": 0.0009, \"morcela_beta1\": 0.0008, \"morcela_gamma0\": 0.0032}"
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 494/601, SLOR 495/601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 507, reported 507"
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 30, reported 30"
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-160m-nobos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0032, \"slor\": 0.0034, \"morcela\": 0.0003, \"morcela_beta1\": 0.001, \"morcela_gamma0\": 0.003}"
+  },
+  {
+   "name": "pythia-410m-bos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-410m-bos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "14037 vs 14037"
+  },
+  {
+   "name": "pythia-410m-bos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b"
+  },
+  {
+   "name": "pythia-410m-bos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.329666, \"slor\": 0.448102}"
+  },
+  {
+   "name": "pythia-410m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.7035, \"gamma\": 14.3229}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 13.4488}, \"morcela_gamma0\": {\"beta\": 0.8338, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 530/601, SLOR 518/601"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 535, reported 535"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 19, reported 19"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0027, \"slor\": 0.0004, \"morcela\": 0.0004, \"morcela_beta1\": 0.0005, \"morcela_gamma0\": 0.0002}"
+  },
+  {
+   "name": "pythia-410m-bos seed 0: bootstrap interval edges within 0.01 (own draws)",
+   "ok": true,
+   "detail": "{\"acc\": [0.0132, 0.0479], \"r_gain\": [0.1101, 0.2365]}"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 530/601, SLOR 518/601"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 534, reported 535"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 20, reported 19"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.006, \"slor\": 0.0035, \"morcela\": 0.0016, \"morcela_beta1\": 0.0021, \"morcela_gamma0\": 0.003}"
+  },
+  {
+   "name": "pythia-410m-bos seed 1: bootstrap interval edges within 0.01 (own draws)",
+   "ok": true,
+   "detail": "{\"acc\": [0.0115, 0.0455], \"r_gain\": [0.1102, 0.2366]}"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 530/601, SLOR 518/601"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 535, reported 535"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 19, reported 19"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0017, \"slor\": -0.0007, \"morcela\": -0.0012, \"morcela_beta1\": -0.0009, \"morcela_gamma0\": -0.0005}"
+  },
+  {
+   "name": "pythia-410m-bos seed 2: bootstrap interval edges within 0.01 (own draws)",
+   "ok": true,
+   "detail": "{\"acc\": [0.012, 0.0468], \"r_gain\": [0.114, 0.2358]}"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 530/601, SLOR 518/601"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 535, reported 535"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 19, reported 19"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0012, \"slor\": 0.0004, \"morcela\": 0.0018, \"morcela_beta1\": 0.0011, \"morcela_gamma0\": 0.0014}"
+  },
+  {
+   "name": "pythia-410m-bos seed 3: bootstrap interval edges within 0.01 (own draws)",
+   "ok": true,
+   "detail": "{\"acc\": [0.0132, 0.0471], \"r_gain\": [0.1172, 0.2413]}"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 530/601, SLOR 518/601"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 151 of 601"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 535, reported 535"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 19, reported 19"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-bos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0019, \"slor\": 0.0029, \"morcela\": 0.0001, \"morcela_beta1\": -0.0, \"morcela_gamma0\": 0.0031}"
+  },
+  {
+   "name": "pythia-410m-bos seed 4: bootstrap interval edges within 0.01 (own draws)",
+   "ok": true,
+   "detail": "{\"acc\": [0.0119, 0.0466], \"r_gain\": [0.1132, 0.2373]}"
+  },
+  {
+   "name": "pythia-410m-nobos: feature rows match sentences.jsonl and the cohort, in order",
+   "ok": true,
+   "detail": "1202 rows"
+  },
+  {
+   "name": "pythia-410m-nobos: p and u negative, l a positive integer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: receipt return code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: sum of l equals the scorer's scored_tokens",
+   "ok": true,
+   "detail": "12835 vs 12835"
+  },
+  {
+   "name": "pythia-410m-nobos: scorer reports 1202 sentences and 0 missing unigram tokens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: receipt hashes of sentences.jsonl and unigrams match the files and PROTOCOL.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: checkpoint at the PROTOCOL.md revision, file sha256 equals the receipt",
+   "ok": true,
+   "detail": "3e09001631bb18ec8a6f4522f8e6ab26a53099e69228f9822adc91bfbe27511b"
+  },
+  {
+   "name": "pythia-410m-nobos: per-run JSON carries the receipt hashes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: pairs, sentences, clusters and folds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos: full-cohort r of log prob and SLOR (fold-free)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.294062, \"slor\": 0.431402}"
+  },
+  {
+   "name": "pythia-410m-nobos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+   "ok": true,
+   "detail": "{\"morcela\": {\"beta\": 0.7666, \"gamma\": 11.1322}, \"morcela_beta1\": {\"beta\": 1.0, \"gamma\": 10.9778}, \"morcela_gamma0\": {\"beta\": 0.806, \"gamma\": 0.0}}"
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 503/601, SLOR 504/601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 511, reported 511"
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 15, reported 15"
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 0: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0027, \"slor\": 0.0008, \"morcela\": 0.0015, \"morcela_beta1\": 0.0025, \"morcela_gamma0\": 0.0}"
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 503/601, SLOR 504/601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 511, reported 511"
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 15, reported 15"
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 1: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.0047, \"slor\": 0.0031, \"morcela\": 0.0, \"morcela_beta1\": 0.0013, \"morcela_gamma0\": 0.0018}"
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 503/601, SLOR 504/601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 511, reported 511"
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 15, reported 15"
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 2: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0022, \"slor\": -0.0005, \"morcela\": -0.0023, \"morcela_beta1\": -0.0015, \"morcela_gamma0\": -0.0008}"
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 503/601, SLOR 504/601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 511, reported 511"
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 15, reported 15"
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 3: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": 0.002, \"slor\": 0.0017, \"morcela\": 0.0019, \"morcela_beta1\": 0.0013, \"morcela_gamma0\": 0.0035}"
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: fitted slope positive in all 25 fold fits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+   "ok": true,
+   "detail": "log prob 503/601, SLOR 504/601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: pairs of equal length and of equal length and unigram mass",
+   "ok": true,
+   "detail": "251 and 164 of 601"
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: mechanism, 0 discordant among equal length and unigram mass",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: MORCELA within-pair count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 511, reported 510"
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: discordant count within 5 pairs (own folds)",
+   "ok": true,
+   "detail": "recomputed 15, reported 16"
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: reported identities (difference, shares, r gain)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pythia-410m-nobos seed 4: pooled out-of-fold r within 0.015 (own folds)",
+   "ok": true,
+   "detail": "{\"logprob\": -0.0021, \"slor\": 0.0022, \"morcela\": -0.0007, \"morcela_beta1\": 0.0003, \"morcela_gamma0\": 0.0017}"
+  },
+  {
+   "name": "bos: u and l identical across the 4 model sizes (shared tokenizer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nobos: u and l identical across the 4 model sizes (shared tokenizer)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint.json copies the 410M BOS seed 0 record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint decision follows the PROTOCOL.md rule from the reported intervals",
+   "ok": true,
+   "detail": "refuted: MORCELA orders pairs better than SLOR"
+  },
+  {
+   "name": "decision from this file's own folds and bootstrap equals the reported one",
+   "ok": true,
+   "detail": "refuted: better"
+  },
+  {
+   "name": "decision_by_seed follows the rule at every seed and decision_final follows the seed rule",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant floor and bound",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-14m-deduped-bos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-14m-deduped-nobos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-70m-bos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-70m-nobos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-160m-bos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-160m-nobos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-410m-bos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "endpoint mechanism_check for pythia-410m-nobos copies the per-run record",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two feature rows swapped in the 410M BOS file",
+   "rejected": true,
+   "failed_checks": [
+    "pythia-410m-bos: feature rows match sentences.jsonl and the cohort, in order"
+   ]
+  },
+  {
+   "name": "reorder: p values shifted by one sentence (scores no longer aligned to IDs)",
+   "rejected": true,
+   "failed_checks": [
+    "pythia-410m-bos: full-cohort r of log prob and SLOR (fold-free)",
+    "pythia-410m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+    "pythia-410m-bos seed 0: fitted slope positive in all 25 fold fits",
+    "pythia-410m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 0: MORCELA within-pair count within 5 pairs (own folds)",
+    "pythia-410m-bos seed 0: pooled out-of-fold r within 0.015 (own folds)"
+   ]
+  },
+  {
+   "name": "score change: one bad sentence's p raised past its good sentence",
+   "rejected": true,
+   "failed_checks": [
+    "pythia-410m-bos: full-cohort r of log prob and SLOR (fold-free)",
+    "pythia-410m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+    "pythia-410m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)"
+   ]
+  },
+  {
+   "name": "score change: reported SLOR accuracy raised by 1/601",
+   "rejected": true,
+   "failed_checks": [
+    "pythia-410m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 0: reported identities (difference, shares, r gain)"
+   ]
+  },
+  {
+   "name": "membership change: one cohort sentence replaced by a development-slice sentence",
+   "rejected": true,
+   "failed_checks": [
+    "sentences.jsonl holds exactly the cohort, good then bad per pair",
+    "sentence texts equal the CSV",
+    "pythia-410m-bos: feature rows match sentences.jsonl and the cohort, in order"
+   ]
+  },
+  {
+   "name": "membership change: first pair dropped",
+   "rejected": true,
+   "failed_checks": [
+    "sentences.jsonl holds exactly the cohort, good then bad per pair",
+    "pythia-410m-bos: feature rows match sentences.jsonl and the cohort, in order"
+   ]
+  },
+  {
+   "name": "label flip: good and bad ratings of one cohort pair swapped (hash kept)",
+   "rejected": true,
+   "failed_checks": [
+    "pythia-410m-bos: full-cohort r of log prob and SLOR (fold-free)",
+    "pythia-410m-bos: full-cohort beta and gamma of the 3 MORCELA fits (fold-free)",
+    "pythia-410m-bos seed 0: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 1: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 2: log prob and SLOR within-pair counts (fold-free given positive slopes)",
+    "pythia-410m-bos seed 3: log prob and SLOR within-pair counts (fold-free given positive slopes)"
+   ]
+  },
+  {
+   "name": "label flip: endpoint decision edited to supported",
+   "rejected": true,
+   "failed_checks": [
+    "endpoint decision follows the PROTOCOL.md rule from the reported intervals",
+    "decision from this file's own folds and bootstrap equals the reported one",
+    "decision_by_seed follows the rule at every seed and decision_final follows the seed rule"
+   ]
+  }
+ ],
+ "recomputed": {
+  "pythia-14m-deduped-bos": {
+   "logprob_correct": 439,
+   "slor_correct": 421,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 151,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.1875056771051038,
+    "slor": 0.1534936230144712
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.8820208324541944,
+     "gamma": 24.465901347723428
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 24.052215451477547
+    },
+    "morcela_gamma0": {
+     "beta": 0.8105330400777082,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 436,
+     "slor": 421,
+     "logprob": 439,
+     "discordant": 51,
+     "acc_diff": 0.024958402662229616,
+     "r_gain": 0.20507471341810737,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "1": {
+     "morcela": 439,
+     "slor": 421,
+     "logprob": 439,
+     "discordant": 52,
+     "acc_diff": 0.029950083194675542,
+     "r_gain": 0.20870252705131656,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "2": {
+     "morcela": 438,
+     "slor": 421,
+     "logprob": 439,
+     "discordant": 53,
+     "acc_diff": 0.028286189683860232,
+     "r_gain": 0.21004045931197468,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "3": {
+     "morcela": 437,
+     "slor": 421,
+     "logprob": 439,
+     "discordant": 52,
+     "acc_diff": 0.026622296173044926,
+     "r_gain": 0.21298916921206063,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "4": {
+     "morcela": 435,
+     "slor": 421,
+     "logprob": 439,
+     "discordant": 50,
+     "acc_diff": 0.02329450915141431,
+     "r_gain": 0.2092859567401989,
+     "label_from_reported_intervals": "inconclusive"
+    }
+   }
+  },
+  "pythia-14m-deduped-nobos": {
+   "logprob_correct": 434,
+   "slor_correct": 445,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 164,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.17078453578856587,
+    "slor": 0.28472841037352487
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.891014290183687,
+     "gamma": 9.329957329528627
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 9.238645693479999
+    },
+    "morcela_gamma0": {
+     "beta": 0.9181511163911799,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 451,
+     "slor": 445,
+     "logprob": 434,
+     "discordant": 26,
+     "acc_diff": 0.009983361064891847,
+     "r_gain": 0.08942091700348898,
+     "label_from_reported_intervals": "supported"
+    },
+    "1": {
+     "morcela": 449,
+     "slor": 445,
+     "logprob": 434,
+     "discordant": 26,
+     "acc_diff": 0.0066555740432612314,
+     "r_gain": 0.09329890664577639,
+     "label_from_reported_intervals": "supported"
+    },
+    "2": {
+     "morcela": 451,
+     "slor": 445,
+     "logprob": 434,
+     "discordant": 26,
+     "acc_diff": 0.009983361064891847,
+     "r_gain": 0.09347079494996946,
+     "label_from_reported_intervals": "supported"
+    },
+    "3": {
+     "morcela": 449,
+     "slor": 445,
+     "logprob": 434,
+     "discordant": 26,
+     "acc_diff": 0.0066555740432612314,
+     "r_gain": 0.09516027903738544,
+     "label_from_reported_intervals": "supported"
+    },
+    "4": {
+     "morcela": 450,
+     "slor": 445,
+     "logprob": 434,
+     "discordant": 25,
+     "acc_diff": 0.008319467554076539,
+     "r_gain": 0.0926479665563022,
+     "label_from_reported_intervals": "supported"
+    }
+   }
+  },
+  "pythia-70m-bos": {
+   "logprob_correct": 500,
+   "slor_correct": 488,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 151,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.24729649967378345,
+    "slor": 0.3713282300397736
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.8490184760672509,
+     "gamma": 12.682320992129114
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 12.19279141536135
+    },
+    "morcela_gamma0": {
+     "beta": 0.9594411710773385,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 500,
+     "slor": 488,
+     "logprob": 500,
+     "discordant": 20,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.122104256094486,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "1": {
+     "morcela": 500,
+     "slor": 488,
+     "logprob": 500,
+     "discordant": 20,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.12251521976862073,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "2": {
+     "morcela": 501,
+     "slor": 488,
+     "logprob": 500,
+     "discordant": 19,
+     "acc_diff": 0.021630615640599003,
+     "r_gain": 0.12300478528113279,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "3": {
+     "morcela": 500,
+     "slor": 488,
+     "logprob": 500,
+     "discordant": 20,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.12583589127817535,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "4": {
+     "morcela": 500,
+     "slor": 488,
+     "logprob": 500,
+     "discordant": 20,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.12305955881665831,
+     "label_from_reported_intervals": "inconclusive"
+    }
+   }
+  },
+  "pythia-70m-nobos": {
+   "logprob_correct": 477,
+   "slor_correct": 471,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 164,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.21474889277044712,
+    "slor": 0.34624893013170227
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.896854889493307,
+     "gamma": 9.642348729784185
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 9.555052213771116
+    },
+    "morcela_gamma0": {
+     "beta": 0.9280111562168676,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 475,
+     "slor": 471,
+     "logprob": 477,
+     "discordant": 14,
+     "acc_diff": 0.0066555740432612314,
+     "r_gain": 0.11532769054080166,
+     "label_from_reported_intervals": "supported"
+    },
+    "1": {
+     "morcela": 476,
+     "slor": 471,
+     "logprob": 477,
+     "discordant": 13,
+     "acc_diff": 0.008319467554076539,
+     "r_gain": 0.11756127632385299,
+     "label_from_reported_intervals": "supported"
+    },
+    "2": {
+     "morcela": 477,
+     "slor": 471,
+     "logprob": 477,
+     "discordant": 14,
+     "acc_diff": 0.009983361064891847,
+     "r_gain": 0.11740843241196602,
+     "label_from_reported_intervals": "supported"
+    },
+    "3": {
+     "morcela": 475,
+     "slor": 471,
+     "logprob": 477,
+     "discordant": 12,
+     "acc_diff": 0.0066555740432612314,
+     "r_gain": 0.11942457454667216,
+     "label_from_reported_intervals": "supported"
+    },
+    "4": {
+     "morcela": 475,
+     "slor": 471,
+     "logprob": 477,
+     "discordant": 12,
+     "acc_diff": 0.0066555740432612314,
+     "r_gain": 0.11654757265539606,
+     "label_from_reported_intervals": "supported"
+    }
+   }
+  },
+  "pythia-160m-bos": {
+   "logprob_correct": 502,
+   "slor_correct": 498,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 151,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.2855192379559882,
+    "slor": 0.4179531708258633
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.7767167851746302,
+     "gamma": 13.091582692299834
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 12.411284164793969
+    },
+    "morcela_gamma0": {
+     "beta": 0.8929725499010216,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 507,
+     "slor": 498,
+     "logprob": 502,
+     "discordant": 23,
+     "acc_diff": 0.014975041597337771,
+     "r_gain": 0.1537349012731733,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "1": {
+     "morcela": 506,
+     "slor": 498,
+     "logprob": 502,
+     "discordant": 24,
+     "acc_diff": 0.013311148086522463,
+     "r_gain": 0.15559272964514476,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "2": {
+     "morcela": 507,
+     "slor": 498,
+     "logprob": 502,
+     "discordant": 23,
+     "acc_diff": 0.014975041597337771,
+     "r_gain": 0.1559467375645543,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "3": {
+     "morcela": 506,
+     "slor": 498,
+     "logprob": 502,
+     "discordant": 24,
+     "acc_diff": 0.013311148086522463,
+     "r_gain": 0.1584073960949708,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "4": {
+     "morcela": 508,
+     "slor": 498,
+     "logprob": 502,
+     "discordant": 24,
+     "acc_diff": 0.016638935108153077,
+     "r_gain": 0.15561022144334136,
+     "label_from_reported_intervals": "inconclusive"
+    }
+   }
+  },
+  "pythia-160m-nobos": {
+   "logprob_correct": 494,
+   "slor_correct": 495,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 164,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.25408975605592704,
+    "slor": 0.40656739253144547
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.8277363645747854,
+     "gamma": 10.008364983731234
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 9.883659622752868
+    },
+    "morcela_gamma0": {
+     "beta": 0.862566783726192,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 508,
+     "slor": 495,
+     "logprob": 494,
+     "discordant": 31,
+     "acc_diff": 0.021630615640599003,
+     "r_gain": 0.14390329612728575,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "1": {
+     "morcela": 507,
+     "slor": 495,
+     "logprob": 494,
+     "discordant": 30,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.14712017034391345,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "2": {
+     "morcela": 508,
+     "slor": 495,
+     "logprob": 494,
+     "discordant": 31,
+     "acc_diff": 0.021630615640599003,
+     "r_gain": 0.14733894793993096,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "3": {
+     "morcela": 508,
+     "slor": 495,
+     "logprob": 494,
+     "discordant": 31,
+     "acc_diff": 0.021630615640599003,
+     "r_gain": 0.14904447824939276,
+     "label_from_reported_intervals": "inconclusive"
+    },
+    "4": {
+     "morcela": 507,
+     "slor": 495,
+     "logprob": 494,
+     "discordant": 30,
+     "acc_diff": 0.019966722129783693,
+     "r_gain": 0.14657497031495353,
+     "label_from_reported_intervals": "inconclusive"
+    }
+   }
+  },
+  "pythia-410m-bos": {
+   "logprob_correct": 530,
+   "slor_correct": 518,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 151,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.3296661671619818,
+    "slor": 0.44810243327814175
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.703521745504273,
+     "gamma": 14.322877914991158
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 13.448844160628973
+    },
+    "morcela_gamma0": {
+     "beta": 0.83383343418806,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 535,
+     "slor": 518,
+     "logprob": 530,
+     "discordant": 19,
+     "acc_diff": 0.028286189683860232,
+     "r_gain": 0.16911387722539706,
+     "label_from_reported_intervals": "refuted: better",
+     "acc_diff_ci95": [
+      0.013243396576366235,
+      0.0479382863309761
+     ],
+     "r_gain_ci95": [
+      0.11014272503697034,
+      0.23649991337138487
+     ],
+     "label_from_own_intervals": "refuted: better"
+    },
+    "1": {
+     "morcela": 534,
+     "slor": 518,
+     "logprob": 530,
+     "discordant": 20,
+     "acc_diff": 0.026622296173044926,
+     "r_gain": 0.1707218021478472,
+     "label_from_reported_intervals": "refuted: better",
+     "acc_diff_ci95": [
+      0.011474940302111561,
+      0.045458246964761605
+     ],
+     "r_gain_ci95": [
+      0.11021232517010576,
+      0.236557707374591
+     ],
+     "label_from_own_intervals": "refuted: better"
+    },
+    "2": {
+     "morcela": 535,
+     "slor": 518,
+     "logprob": 530,
+     "discordant": 19,
+     "acc_diff": 0.028286189683860232,
+     "r_gain": 0.17232191745170322,
+     "label_from_reported_intervals": "refuted: better",
+     "acc_diff_ci95": [
+      0.012005324349164905,
+      0.04682667055733875
+     ],
+     "r_gain_ci95": [
+      0.11399729512781534,
+      0.23578288818124238
+     ],
+     "label_from_own_intervals": "refuted: better"
+    },
+    "3": {
+     "morcela": 535,
+     "slor": 518,
+     "logprob": 530,
+     "discordant": 19,
+     "acc_diff": 0.028286189683860232,
+     "r_gain": 0.17346311777337214,
+     "label_from_reported_intervals": "refuted: better",
+     "acc_diff_ci95": [
+      0.013245033112582781,
+      0.047058823529411764
+     ],
+     "r_gain_ci95": [
+      0.11716807235665132,
+      0.2413160869525496
+     ],
+     "label_from_own_intervals": "refuted: better"
+    },
+    "4": {
+     "morcela": 535,
+     "slor": 518,
+     "logprob": 530,
+     "discordant": 19,
+     "acc_diff": 0.028286189683860232,
+     "r_gain": 0.17129960360441604,
+     "label_from_reported_intervals": "refuted: better",
+     "acc_diff_ci95": [
+      0.011904256609265097,
+      0.04658901830282862
+     ],
+     "r_gain_ci95": [
+      0.11322994388847092,
+      0.237293455042344
+     ],
+     "label_from_own_intervals": "refuted: better"
+    }
+   }
+  },
+  "pythia-410m-nobos": {
+   "logprob_correct": 503,
+   "slor_correct": 504,
+   "pairs_dl0": 251,
+   "pairs_same_l_and_u": 164,
+   "pairs_with_identical_texts": 1,
+   "r_full_data_fixed": {
+    "logprob": 0.2940623376248983,
+    "slor": 0.4314021693503307
+   },
+   "params_full_data": {
+    "morcela": {
+     "beta": 0.7665656178134749,
+     "gamma": 11.13217783210345
+    },
+    "morcela_beta1": {
+     "beta": 1.0,
+     "gamma": 10.97779779950732
+    },
+    "morcela_gamma0": {
+     "beta": 0.8060100143794924,
+     "gamma": 0.0
+    }
+   },
+   "by_seed": {
+    "0": {
+     "morcela": 511,
+     "slor": 504,
+     "logprob": 503,
+     "discordant": 15,
+     "acc_diff": 0.011647254575707155,
+     "r_gain": 0.16524098276367322,
+     "label_from_reported_intervals": "supported"
+    },
+    "1": {
+     "morcela": 511,
+     "slor": 504,
+     "logprob": 503,
+     "discordant": 15,
+     "acc_diff": 0.011647254575707155,
+     "r_gain": 0.16813804928306003,
+     "label_from_reported_intervals": "supported"
+    },
+    "2": {
+     "morcela": 511,
+     "slor": 504,
+     "logprob": 503,
+     "discordant": 15,
+     "acc_diff": 0.011647254575707155,
+     "r_gain": 0.1675794721351433,
+     "label_from_reported_intervals": "supported"
+    },
+    "3": {
+     "morcela": 511,
+     "slor": 504,
+     "logprob": 503,
+     "discordant": 15,
+     "acc_diff": 0.011647254575707155,
+     "r_gain": 0.17006238809017304,
+     "label_from_reported_intervals": "supported"
+    },
+    "4": {
+     "morcela": 511,
+     "slor": 504,
+     "logprob": 503,
+     "discordant": 15,
+     "acc_diff": 0.011647254575707155,
+     "r_gain": 0.16734525095230474,
+     "label_from_reported_intervals": "supported"
+    }
+   }
+  },
+  "primary_endpoint": {
+   "model": "pythia-410m-bos",
+   "seed": 0,
+   "morcela_correct": 535,
+   "slor_correct": 518,
+   "pairs": 601,
+   "acc_diff": 0.028286189683860232,
+   "acc_diff_ci95": [
+    0.013243396576366235,
+    0.0479382863309761
+   ],
+   "r_gain": 0.16911387722539706,
+   "r_gain_ci95": [
+    0.11014272503697034,
+    0.23649991337138487
+   ],
+   "decision": "refuted: better"
+  }
+ }
+}

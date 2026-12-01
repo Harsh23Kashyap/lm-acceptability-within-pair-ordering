@@ -1,0 +1,434 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "At Pythia 410M with the end-of-text token prepended, MORCELA ordered 535 of 601 minimal pairs correctly (0.890) and SLOR 518 of 601 (0.862).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/pythia-410m-bos.json#/pair_fold_runs/0/acc_morcela",
+    "results/extension/pythia-410m-bos.json#/pair_fold_runs/0/acc_slor",
+    "results/extension-validation.json#/recomputed/pythia-410m-bos"
+   ],
+   "display_values": [
+    "410",
+    "535",
+    "601",
+    "0.890",
+    "518",
+    "0.862"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The difference is +0.028, with a 95% cluster-bootstrap interval of 0.012 to 0.047; 18 of the 19 discordant pairs went to MORCELA.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/endpoint.json#/acc_diff",
+    "results/extension/endpoint.json#/acc_diff_ci95",
+    "results/extension/endpoint.json#/discordant_pairs",
+    "results/extension-validation.json#/recomputed/pythia-410m-bos"
+   ],
+   "display_values": [
+    "0.028",
+    "95",
+    "0.012",
+    "0.047",
+    "18",
+    "19"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Pooled out-of-fold r rose by 0.169 over SLOR (95% interval 0.112 to 0.235).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/endpoint.json#/r_gain",
+    "results/extension/endpoint.json#/r_gain_ci95"
+   ],
+   "display_values": [
+    "0.169",
+    "95",
+    "0.112",
+    "0.235"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The sealed prediction was that MORCELA's pooled r would beat SLOR's while its within-pair accuracy stayed within 0.04 of SLOR's at Pythia 410M.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Hypothesis",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.04",
+    "410"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The interval passes the 0.04 margin, so the sealed rule returns \"refuted: MORCELA orders pairs better than SLOR\" at 5 of 5 seeds.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/endpoint.json#/decision_by_seed",
+    "results/extension-validation.json#/recomputed/pythia-410m-bos/by_seed"
+   ],
+   "display_values": [
+    "0.04",
+    "5"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The interval half-width is 0.017, inside the 0.02 precision floor.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/endpoint.json#/acc_diff_ci95",
+    "PROTOCOL.md#Evaluation cohort"
+   ],
+   "display_values": [
+    "0.017",
+    "0.02"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Raw log probability ordered 530 of 601 pairs in the same setting, more than SLOR.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/pythia-410m-bos.json#/pair_fold_runs/0/acc_logprob",
+    "results/extension-validation.json#/recomputed/pythia-410m-bos/logprob_correct"
+   ],
+   "display_values": [
+    "530",
+    "601"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "None of the pairs with equal length and equal unigram mass was discordant, in all 8 runs at seed 0; such pairs are 151 of 601 with the end-of-text token prepended and 164 of 601 under BOS-free scoring.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoint.json#/mechanism_check",
+    "results/extension-validation.json#/recomputed/pythia-410m-bos/pairs_same_l_and_u",
+    "results/extension-validation.json#/recomputed/pythia-410m-nobos/pairs_same_l_and_u",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "151",
+    "601",
+    "8",
+    "164"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "At 410M with the token prepended, 16 of the 19 discordant pairs have sentences of unequal length.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/endpoint.json#/mechanism_check/pythia-410m-bos/discordant_share_dl_nonzero",
+    "results/extension/pythia-410m-bos.json#/pair_fold_runs/0/pairs_dl0"
+   ],
+   "display_values": [
+    "410",
+    "16",
+    "19"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Under the paper's BOS-free scoring, the 410M difference is +0.012 (95% interval -0.005 to 0.034), and the same rule returns \"supported\" at 5 of 5 seeds.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/pythia-410m-nobos.json#/pair_fold_runs/0/acc_diff_morcela_minus_slor",
+    "results/extension/pythia-410m-nobos.json#/pair_fold_runs/0/acc_diff_ci95",
+    "results/extension-validation.json#/recomputed/pythia-410m-nobos/by_seed"
+   ],
+   "display_values": [
+    "410",
+    "0.012",
+    "95",
+    "0.005",
+    "0.034",
+    "5"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "BOS-free scoring lands close to the paper's Table 2: at 14M, MORCELA r 0.372 against 0.375 reported, beta 0.891 against 0.892, gamma 9.33 against 8.211.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/pythia-14m-deduped-nobos.json#/r_sentence_folds/morcela/mean",
+    "results/extension/pythia-14m-deduped-nobos.json#/params_full_data/morcela",
+    "BASELINE_FIDELITY.md#Reported"
+   ],
+   "display_values": [
+    "2",
+    "14",
+    "0.372",
+    "0.375",
+    "0.891",
+    "0.892",
+    "9.33",
+    "8.211"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The primary setting was chosen on a 124-pair development slice, where BOS-free scoring put MORCELA (0.417) below SLOR (0.427) at 14M.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline-a1/summary.json",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "124",
+    "0.417",
+    "0.427",
+    "14"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Under the paper's own protocol at 410M with the token prepended, mean r is 0.329 for log probability, 0.448 for SLOR and 0.616 for MORCELA.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/pythia-410m-bos.json#/r_sentence_folds",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "410",
+    "0.329",
+    "0.448",
+    "0.616"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A separately written validator passed 434 of 434 checks and rejected 8 of 8 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks_passed",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "434",
+    "8"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "A clean rerun compared 40,000 values and found 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/values_compared",
+    "results/rerun.json#/differences"
+   ],
+   "display_values": [
+    "40,000",
+    "40000",
+    "0"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "One cohort pair has identical good and bad text, so every function ties on it and it counts as not ordered.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/pythia-410m-bos/pairs_with_identical_texts"
+   ],
+   "display_values": [
+    "1"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Pythia 1B and larger, the OPT models, the authors' released scripts and a literature search for prior work were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#Unrun"
+   ],
+   "display_values": [
+    "1"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "410m-bos",
+   "title": "Pythia 410M, end-of-text token prepended",
+   "role": "Primary setting, sealed before the cohort was scored",
+   "sample": "601 evaluation pairs",
+   "verdict": {
+    "text": "refuted: MORCELA orders pairs better than SLOR",
+    "mark": "*",
+    "seeds": "5 of 5 seeds",
+    "claim": "C5"
+   },
+   "interval": {
+    "diff": 0.028,
+    "lo": 0.012,
+    "hi": 0.047,
+    "claim": "C2"
+   },
+   "measures": [
+    {
+     "label": "MORCELA, pairs ordered",
+     "value": "535 of 601 (0.890)",
+     "claim": "C1"
+    },
+    {
+     "label": "SLOR, pairs ordered",
+     "value": "518 of 601 (0.862)",
+     "claim": "C1"
+    },
+    {
+     "label": "Raw log probability, pairs ordered",
+     "value": "530 of 601",
+     "claim": "C7"
+    },
+    {
+     "label": "Difference, MORCELA minus SLOR",
+     "value": "+0.028 (95% interval 0.012 to 0.047)",
+     "claim": "C2"
+    },
+    {
+     "label": "Discordant pairs that went to MORCELA",
+     "value": "18 of 19",
+     "claim": "C2"
+    },
+    {
+     "label": "Discordant pairs with sentences of unequal length",
+     "value": "16 of 19",
+     "claim": "C9"
+    },
+    {
+     "label": "Pooled r gain over SLOR",
+     "value": "0.169 (95% interval 0.112 to 0.235)",
+     "claim": "C3"
+    },
+    {
+     "label": "Mean r, paper's protocol: log probability, SLOR, MORCELA",
+     "value": "0.329, 0.448, 0.616",
+     "claim": "C13"
+    },
+    {
+     "label": "Interval half-width",
+     "value": "0.017, inside the 0.02 precision floor",
+     "claim": "C6"
+    }
+   ],
+   "claims": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C9",
+    "C13"
+   ],
+   "beside": [
+    {
+     "heading": "Read beside it: Pythia 410M, BOS-free scoring",
+     "claim": "C10"
+    },
+    {
+     "heading": "Read beside it: Pythia 14M, 124-pair development slice, where the primary setting was chosen",
+     "claim": "C12"
+    }
+   ]
+  },
+  {
+   "id": "410m-nobos",
+   "title": "Pythia 410M, BOS-free scoring",
+   "role": "The paper's footnote setting, scored beside the primary on the same cohort",
+   "sample": "601 evaluation pairs",
+   "verdict": {
+    "text": "supported",
+    "mark": "",
+    "seeds": "5 of 5 seeds",
+    "claim": "C10"
+   },
+   "interval": {
+    "diff": 0.012,
+    "lo": -0.005,
+    "hi": 0.034,
+    "claim": "C10"
+   },
+   "measures": [
+    {
+     "label": "Difference, MORCELA minus SLOR",
+     "value": "+0.012 (95% interval -0.005 to 0.034)",
+     "claim": "C10"
+    }
+   ],
+   "claims": [
+    "C10"
+   ],
+   "beside": []
+  },
+  {
+   "id": "14m-nobos",
+   "title": "Pythia 14M, BOS-free scoring, against the paper's Table 2",
+   "role": "Reproduction check on the full cohort, the paper's sentence folds",
+   "sample": "601 evaluation pairs",
+   "verdict": null,
+   "interval": null,
+   "measures": [
+    {
+     "label": "MORCELA r, ours and reported",
+     "value": "0.372 and 0.375",
+     "claim": "C11"
+    },
+    {
+     "label": "beta, ours and reported",
+     "value": "0.891 and 0.892",
+     "claim": "C11"
+    },
+    {
+     "label": "gamma, ours and reported",
+     "value": "9.33 and 8.211",
+     "claim": "C11"
+    }
+   ],
+   "claims": [
+    "C11"
+   ],
+   "beside": []
+  },
+  {
+   "id": "14m-slice",
+   "title": "Pythia 14M, BOS-free scoring, development slice",
+   "role": "Where the primary setting was chosen, before the seal",
+   "sample": "124 development pairs",
+   "verdict": null,
+   "interval": null,
+   "measures": [
+    {
+     "label": "Mean r, MORCELA and SLOR",
+     "value": "0.417 and 0.427",
+     "claim": "C12"
+    }
+   ],
+   "claims": [
+    "C12"
+   ],
+   "beside": []
+  }
+ ],
+ "checks": {
+  "validator_checks": "434 of 434",
+  "corruptions_rejected": 8,
+  "corruptions": 8,
+  "rerun_values": 40000,
+  "rerun_differences": 0
+ },
+ "margin": {
+  "value": 0.04,
+  "claim": "C4"
+ },
+ "data_sha256": "2f5486932955a41c5479680bc96581f62617dbccb6c072f74270c534373093cc"
+}

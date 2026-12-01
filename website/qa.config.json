@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["minimal-pair-check-prefs"],
+  "steps": [
+    {"name": "choose the BOS-free 410M setting", "actions": [{"click": "button[data-case='410m-nobos']"}], "expect": [{"text": ["#panel-a h3", "BOS-free"]}, {"text": ["#panel-a .verdict", "supported"]}, {"count": ["button[data-case][aria-pressed='true']", 1]}]},
+    {"name": "compare with the 14M reproduction", "actions": [{"select": ["#compare-with", "14m-nobos"]}], "expect": [{"text": ["#panel-b h3", "Table 2"]}, {"text": ["#panel-b .measures", "0.372 and 0.375"]}]},
+    {"name": "back to the saved case", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#panel-a h3", "end-of-text token prepended"]}, {"text": ["#panel-a .verdict", "refuted"]}]},
+    {"name": "open how the application works", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["light", "dark"],
+  "minTabStops": 8
+}

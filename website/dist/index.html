@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does MORCELA order minimal pairs better than SLOR? A local study</title>
+  <meta name="description" content="A local reimplementation and extension of MORCELA, a linking function from language model probabilities to human acceptability judgments, tested inside minimal pairs on Pythia models.">
+  <script type="module" crossorigin src="/lm-acceptability-within-pair-ordering/assets/main-D7w7N2lx.js"></script>
+  <link rel="stylesheet" crossorigin href="/lm-acceptability-within-pair-ordering/assets/main-B_2--HVx.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="masthead-name">Minimal pair check</p>
+    <nav aria-label="Sections">
+      <a href="#paper">The paper</a>
+      <a href="#study">Our study</a>
+      <a href="#inspector">Inspect a setting</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page reads them from data.json next to this page; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <p class="kicker">A local study of a NAACL 2025 paper by Tjuatja, Neubig, Linzen and Hao</p>
+          <h1 id="question">Does MORCELA's gain over SLOR hold inside a minimal pair?</h1>
+          <p class="lede">A minimal pair is two sentences that differ in one place, one judged acceptable and the other not. A language model passes a pair when it scores the acceptable sentence higher. The paper compared model scores with human ratings across all sentences at once; this study checks whether the gain also shows inside each pair.</p>
+          <h2 class="lead-h">What the paper showed</h2>
+          <p>Sentence length and word frequency move a language model's probabilities in ways people mostly ignore. MORCELA learns from the data how much to correct for each, and it tracked human acceptability ratings better than SLOR, which corrects by fixed amounts, across Pythia and OPT models.</p>
+          <h2 class="lead-h">Our result at Pythia 410M, end-of-text token prepended</h2>
+          <ol class="gloss" data-claims="C1 C7"></ol>
+        </div>
+        <aside class="saved" aria-labelledby="saved-title">
+          <p class="saved-kicker">Saved case</p>
+          <h2 id="saved-title">Pythia 410M, end-of-text token prepended</h2>
+          <ol class="gloss gloss-compact" data-claims="C2"></ol>
+          <p class="saved-note">Under the paper's BOS-free scoring the same comparison returns a different verdict; both sit side by side below.</p>
+          <a class="action" id="open-saved" href="#inspector">Inspect this case</a>
+        </aside>
+      </section>
+
+      <section id="paper" class="band" aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper</h2>
+        <div class="two-col">
+          <div class="reading">
+            <h3>What it set out to do</h3>
+            <p>When language models are compared with people through sentence probabilities, the length of a sentence and the frequency of its words change those probabilities. People judging acceptability are largely unaffected by either. Earlier comparisons corrected every model by the same fixed amounts. The paper asks how much correction each model needs and estimates it from data.</p>
+            <h3>The method in plain terms</h3>
+            <p>Each sentence gets three numbers: its summed log probability under the model (p), the summed unigram log probability of its tokens in the Pile (u), and its length in scored tokens (l). SLOR scores (p - u) / l, removing the unigram term in full. MORCELA scores (p - β u + γ) / l and fits β and γ against human acceptability ratings, so a β below 1 means SLOR corrects too much for frequency. Each score is compared with the ratings by Pearson r under cross-validation.</p>
+            <p>The paper reports that MORCELA beats SLOR on Pythia and OPT models, that SLOR overcorrects for length and frequency, and that larger models need less correction for frequency, though every model still needs some.</p>
+          </div>
+          <div class="reading">
+            <h3>What we reproduced: Pythia 14M, BOS-free scoring, against Table 2</h3>
+            <ol class="gloss" data-claims="C11"></ol>
+            <dl class="pair-list measures" data-measures="14m-nobos"></dl>
+            <h3>The paper's protocol at Pythia 410M, end-of-text token prepended</h3>
+            <ol class="gloss" data-claims="C13"></ol>
+            <p class="note">That is the paper's ordering: MORCELA above SLOR above raw log probability.</p>
+          </div>
+        </div>
+        <details id="reproduction">
+          <summary>Reproduction details</summary>
+          <div class="reading">
+            <p>The authors' scripts carry no license, so they were read but not run. Scoring and fitting were reimplemented from the paper's equations and run locally on Pythia models at pinned revisions, with the paper's data kept private and only aggregates shown here.</p>
+            <p>The paper's footnote scores Pythia with no beginning-of-sequence token, while the released README says to add one. Both settings were run on the same cohort: BOS-free scoring lands closer to the reported values above, and prepending the end-of-text token became the primary setting for the reason given under Our study.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="study" class="band" aria-labelledby="study-title">
+        <h2 id="study-title">Our study</h2>
+        <div class="reading">
+          <p>A pooled correlation can rise because a score ranks different constructions against each other better, without ordering the two sentences of any one pair better. Within a pair, MORCELA and SLOR differ only through the length and unigram terms, and both terms cancel when the two sentences match on both. So the study sealed a prediction before the evaluation pairs were scored.</p>
+          <h3>The sealed prediction, Pythia 410M</h3>
+          <ol class="gloss" data-claims="C4"></ol>
+        </div>
+        <h3 class="wide-h">The verdict by scoring setting</h3>
+        <p class="legend"><span class="judgement" aria-hidden="true">*</span> marks the setting where the data rejected the sealed prediction, the way a linguist marks a sentence speakers reject.</p>
+        <div class="stack-grid settings">
+          <article class="setting">
+            <h4>Pythia 410M, end-of-text token prepended, the primary setting</h4>
+            <ol class="gloss" data-claims="C2 C3 C5 C6"></ol>
+          </article>
+          <article class="setting">
+            <h4>Pythia 410M, BOS-free scoring, the paper's footnote setting</h4>
+            <ol class="gloss" data-claims="C10"></ol>
+          </article>
+          <article class="setting">
+            <h4>How the primary setting was chosen: Pythia 14M, 124-pair development slice</h4>
+            <ol class="gloss" data-claims="C12"></ol>
+          </article>
+        </div>
+        <div class="two-col">
+          <div class="reading">
+            <h3>Control at Pythia 410M, end-of-text token prepended</h3>
+            <ol class="gloss" data-claims="C7 C9"></ol>
+            <h3>Mechanism check, all 8 runs at seed 0</h3>
+            <ol class="gloss" data-claims="C8"></ol>
+          </div>
+          <div class="reading">
+            <h3>Checks on these numbers, evaluation cohort</h3>
+            <ol class="gloss" data-claims="C14 C15 C16"></ol>
+          </div>
+        </div>
+        <details id="limits">
+          <summary>Limits and what was not run</summary>
+          <div class="reading">
+            <ol class="gloss" data-claims="C17"></ol>
+            <ul class="plain">
+              <li>The refuted label rests on an interval end just past a 0.04 margin that this study chose itself.</li>
+              <li>Pythia only, at four sizes from 14M to 410M, and the development pairs are left out of the cohort.</li>
+              <li>The validator does not recompute the sentence-fold r values; those rest on the clean rerun.</li>
+              <li>Novelty is not established: no literature search for prior work on within-pair ordering was run.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="inspector" class="band" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">Inspect a setting</h2>
+        <p class="reading">The chart shows the sealed decision for both scoring settings at Pythia 410M. Below it, choose a setting to read the values measured in it and the claims they come from, compare it with a second setting, and download both as an evidence record. The record carries the data sha256 and the claim ids; <code>website/tools/check_export.py</code> accepts it only when every value matches the site data and each verdict follows from its interval.</p>
+        <figure class="chart-figure" aria-labelledby="chart-title">
+          <h3 id="chart-title">Verdict chart: Pythia 410M, 601 pairs, both scoring settings</h3>
+          <div class="scroll-region" role="region" aria-labelledby="chart-title" tabindex="0">
+            <svg id="chart" viewBox="0 0 720 192" role="img" aria-labelledby="chart-svg-title chart-svg-desc">
+              <title id="chart-svg-title">MORCELA minus SLOR in the share of pairs ordered correctly, with 95% intervals</title>
+              <desc id="chart-svg-desc"></desc>
+            </svg>
+          </div>
+          <figcaption>Point: the difference in the share of the 601 pairs each score orders correctly, MORCELA minus SLOR. Line: its 95% cluster-bootstrap interval. Shaded band: the sealed margin around zero; an interval inside it counts as a tie.</figcaption>
+          <div class="playback" id="playback">
+            <button id="play" type="button">Play the decision rule</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="reset" type="button">Reset</button>
+            <p class="playstate">Playback: <span id="playstate">ready</span></p>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </figure>
+        <div class="inspector">
+          <div class="controls">
+            <div class="case-list" role="group" aria-labelledby="case-list-label">
+              <p id="case-list-label" class="control-label">Setting</p>
+              <div id="cases"></div>
+            </div>
+            <div class="compare">
+              <label class="control-label" for="compare-with">Compare with</label>
+              <select id="compare-with"></select>
+            </div>
+            <div class="export-row">
+              <button id="export" class="action" type="button">Download evidence record</button>
+              <p id="export-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="panels">
+            <article class="panel" id="panel-a" aria-labelledby="panel-a-title"></article>
+            <article class="panel panel-b" id="panel-b" aria-labelledby="panel-b-title"></article>
+          </div>
+        </div>
+        <details id="methods">
+          <summary>How the application works</summary>
+          <div class="reading">
+            <p>The page reads one file, data.json, which website/build/project_data.py writes only after it confirms the separately written validator passed and that every result file it read still has the hash the validator recorded. Every value in the inspector is checked at build time against its claim's display values, and website/build/check_projection.py compares the built data back to claims.json and a fresh projection of the results.</p>
+            <p>The evidence record lists the two settings, their values, intervals and verdicts, the claim ids, the package version and the data sha256. The checker recomputes each verdict from its interval and the sealed margin before it accepts the record. Your choice of settings is kept in this browser when storage is allowed and is never sent anywhere.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="sources" class="band" aria-labelledby="sources-title">
+        <h2 id="sources-title">Evidence, sources and licenses</h2>
+        <details id="evidence">
+          <summary>Evidence labels and result files</summary>
+          <div class="reading">
+            <p>Each claim's gloss line gives its evidence label and the result files it was read from. The labels mean: actual local execution, run locally by this study; locally frozen, sealed before the evaluation pairs were scored; separately implemented local validation, recomputed by a validator that imports none of the study's code; clean rerun, repeated from byte-identical copies of the sealed files with the same output; unrun, not done.</p>
+          </div>
+        </details>
+        <details id="licenses">
+          <summary>Sources and licenses</summary>
+          <div class="reading">
+            <ul class="plain">
+              <li>Paper: Tjuatja, Neubig, Linzen and Hao, <a href="https://arxiv.org/abs/2411.02528v3">"What Goes Into a LM Acceptability Judgment? Rethinking the Impact of Frequency and Length"</a>, NAACL 2025.</li>
+              <li>Authors' code and data: <a href="https://github.com/lindiatjuatja/morcela">github.com/lindiatjuatja/morcela</a> at commit 1897ab59. No license file, so nothing from it is copied here; the minimal pairs and unigram table stay private and only aggregates appear on this page.</li>
+              <li>Models: EleutherAI Pythia checkpoints from Hugging Face, license apache-2.0.</li>
+              <li>Fonts: Charis SIL by SIL International and Source Sans 3 by Adobe, both under the SIL Open Font License, bundled from the Fontsource packages.</li>
+              <li>Design review: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "What Goes Into a LM Acceptability Judgment?" by Tjuatja, Neubig, Linzen and Hao (NAACL 2025); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/lm-acceptability-within-pair-ordering">Source and supplied research evidence</a></p></body>
+</html>

@@ -1,0 +1,172 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#24272c",
+   "bg": "#f4f4f0",
+   "kind": "text"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#24272c",
+   "bg": "#fbfbf8",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on bg",
+   "fg": "#474c54",
+   "bg": "#f4f4f0",
+   "kind": "text"
+  },
+  {
+   "name": "light text2 on surface",
+   "fg": "#474c54",
+   "bg": "#fbfbf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#5b6068",
+   "bg": "#f4f4f0",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5b6068",
+   "bg": "#fbfbf8",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on bg",
+   "fg": "#895042",
+   "bg": "#f4f4f0",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on surface",
+   "fg": "#895042",
+   "bg": "#fbfbf8",
+   "kind": "text"
+  },
+  {
+   "name": "light line on bg",
+   "fg": "#767b83",
+   "bg": "#f4f4f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light line on surface",
+   "fg": "#767b83",
+   "bg": "#fbfbf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light accent on selected-case tint",
+   "fg": "#895042",
+   "bg": "#efe4e0",
+   "kind": "text"
+  },
+  {
+   "name": "light text on selected-case tint",
+   "fg": "#24272c",
+   "bg": "#efe4e0",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#e8e6e1",
+   "bg": "#1a1b1e",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#e8e6e1",
+   "bg": "#232529",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on bg",
+   "fg": "#c6c4be",
+   "bg": "#1a1b1e",
+   "kind": "text"
+  },
+  {
+   "name": "dark text2 on surface",
+   "fg": "#c6c4be",
+   "bg": "#232529",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#aaa8a2",
+   "bg": "#1a1b1e",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#aaa8a2",
+   "bg": "#232529",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on bg",
+   "fg": "#e2a392",
+   "bg": "#1a1b1e",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on surface",
+   "fg": "#e2a392",
+   "bg": "#232529",
+   "kind": "text"
+  },
+  {
+   "name": "dark line on bg",
+   "fg": "#8d8b86",
+   "bg": "#1a1b1e",
+   "kind": "ui"
+  },
+  {
+   "name": "dark line on surface",
+   "fg": "#8d8b86",
+   "bg": "#232529",
+   "kind": "ui"
+  },
+  {
+   "name": "dark accent on selected-case tint",
+   "fg": "#e2a392",
+   "bg": "#3a2c28",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on selected-case tint",
+   "fg": "#e8e6e1",
+   "bg": "#3a2c28",
+   "kind": "text"
+  },
+  {
+   "name": "light button text on accent",
+   "fg": "#ffffff",
+   "bg": "#895042",
+   "kind": "text"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#1a1b1e",
+   "bg": "#e2a392",
+   "kind": "text"
+  },
+  {
+   "name": "light focus ring on bg",
+   "fg": "#895042",
+   "bg": "#f4f4f0",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on bg",
+   "fg": "#e2a392",
+   "bg": "#1a1b1e",
+   "kind": "ui"
+  }
+ ]
+}

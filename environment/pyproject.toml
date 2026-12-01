@@ -1,0 +1,14 @@
+[project]
+name = "acceptability-linking-env"
+version = "0.1.0"
+description = "Environment for scoring sentences with Pythia and fitting SLOR and MORCELA linking functions"
+requires-python = "==3.11.*"
+dependencies = [
+    "torch==2.15.0",
+    "transformers>=4.46",
+    "numpy>=1.26",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,71 @@
+{
+ "model": "pythia-410m",
+ "variant": "bos",
+ "seed_for_interval": 0,
+ "margin": 0.04,
+ "discordant_pairs": 19,
+ "pairs": 601,
+ "acc_diff": 0.028286189683860232,
+ "acc_diff_ci95": [
+  0.011705197067576395,
+  0.04667056856187289
+ ],
+ "r_gain": 0.1691690965266952,
+ "r_gain_ci95": [
+  0.11209684980925194,
+  0.2349605029584528
+ ],
+ "decision": "refuted: MORCELA orders pairs better than SLOR",
+ "decision_by_seed": {
+  "0": "refuted: MORCELA orders pairs better than SLOR",
+  "1": "refuted: MORCELA orders pairs better than SLOR",
+  "2": "refuted: MORCELA orders pairs better than SLOR",
+  "3": "refuted: MORCELA orders pairs better than SLOR",
+  "4": "refuted: MORCELA orders pairs better than SLOR"
+ },
+ "discordant_floor": 10,
+ "bound_if_below_floor": null,
+ "mechanism_check": {
+  "pythia-14m-deduped-bos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.0,
+   "discordant_share_dl_nonzero": 0.14857142857142858
+  },
+  "pythia-14m-deduped-nobos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.0,
+   "discordant_share_dl_nonzero": 0.07428571428571429
+  },
+  "pythia-70m-bos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.0,
+   "discordant_share_dl_nonzero": 0.05142857142857143
+  },
+  "pythia-70m-nobos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.0,
+   "discordant_share_dl_nonzero": 0.03428571428571429
+  },
+  "pythia-160m-bos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.00398406374501992,
+   "discordant_share_dl_nonzero": 0.06285714285714286
+  },
+  "pythia-160m-nobos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.0,
+   "discordant_share_dl_nonzero": 0.08857142857142856
+  },
+  "pythia-410m-bos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.01195219123505976,
+   "discordant_share_dl_nonzero": 0.045714285714285714
+  },
+  "pythia-410m-nobos": {
+   "discordant_same_l_and_u": 0,
+   "discordant_share_dl0": 0.00398406374501992,
+   "discordant_share_dl_nonzero": 0.04
+  }
+ },
+ "decision_final": "refuted: MORCELA orders pairs better than SLOR"
+}

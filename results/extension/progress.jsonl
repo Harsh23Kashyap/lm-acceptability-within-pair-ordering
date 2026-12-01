@@ -1,0 +1,9 @@
+{"t": 1796131495.0523698, "event": "cohort", "pairs": 601}
+{"t": 1796131515.38298, "event": "scored", "model": "pythia-14m-deduped", "variant": "bos", "returncode": 0, "seconds": 20.281}
+{"t": 1796131541.651386, "event": "scored", "model": "pythia-14m-deduped", "variant": "nobos", "returncode": 0, "seconds": 24.497}
+{"t": 1796131575.900922, "event": "scored", "model": "pythia-70m", "variant": "bos", "returncode": 0, "seconds": 32.169}
+{"t": 1796131613.3713531, "event": "scored", "model": "pythia-70m", "variant": "nobos", "returncode": 0, "seconds": 35.709}
+{"t": 1796131676.492539, "event": "scored", "model": "pythia-160m", "variant": "bos", "returncode": 0, "seconds": 61.144}
+{"t": 1796131763.569242, "event": "scored", "model": "pythia-160m", "variant": "nobos", "returncode": 0, "seconds": 85.083}
+{"t": 1796131944.938056, "event": "scored", "model": "pythia-410m", "variant": "bos", "returncode": 0, "seconds": 178.903}
+{"t": 1796132165.914387, "event": "scored", "model": "pythia-410m", "variant": "nobos", "returncode": 0, "seconds": 218.399}

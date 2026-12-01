@@ -1,0 +1,4 @@
+{"t": 1796130593.328363, "event": "slice", "dev_pairs": 124, "cohort_pairs": 601}
+{"t": 1796130617.8330529, "event": "scored", "model": "pythia-14m-deduped", "returncode": 0, "seconds": 24.447}
+{"t": 1796130639.6981618, "event": "scored", "model": "pythia-70m", "returncode": 0, "seconds": 20.328}
+{"t": 1796130641.004168, "event": "done"}

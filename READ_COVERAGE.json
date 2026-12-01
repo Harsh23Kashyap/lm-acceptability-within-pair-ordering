@@ -1,0 +1,81 @@
+{
+  "paper": {
+    "title": "What Goes Into a LM Acceptability Judgment? Rethinking the Impact of Frequency and Length",
+    "version": "arXiv 2411.02528v3",
+    "url": "https://arxiv.org/abs/2411.02528v3",
+    "pdf_sha256": "cd1e3cb2a8888e987eded54fad78726b769abeaabdba48bf2e85a899b3eae55d"
+  },
+  "depth": "express",
+  "read_from": "arXiv v3 LaTeX source (main.tex, tables/*.tex) for text and tables; figures rendered from the source figure PDFs; page numbers mapped with pdftotext on the v3 PDF",
+  "pages_total": 14,
+  "pages_read": 8,
+  "pages_skimmed": 6,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 9, 13],
+  "pages_skimmed_list": [7, 8, 10, 11, 12, 14],
+  "sections_read": [
+    "Abstract",
+    "1 Introduction (with Figure 1)",
+    "2 MORCELA: Acceptability Judgments from LM Probabilities (2.1 Prior Work: SLOR, 2.2 MORCELA)",
+    "3 Main Experiment (3.1 Models, 3.2 Unigram Frequency Estimation, 3.3 Dataset, 3.4 Fitting and Evaluating Linking Functions)",
+    "4 Results (4.1 MORCELA vs. SLOR, 4.2 Parameter Ablation Study, 4.3 Trends in Length and Unigram Frequency Effects Across Models)",
+    "5 Ability to Predict Infrequent Tokens Explains Impact of Unigram Frequency (text; Figure 5 not inspected)",
+    "7 Conclusion (read in full from source; its first paragraph sits on skimmed page 8 and no claim in the notes rests on that paragraph alone)",
+    "8 Limitations",
+    "9 Ethics Statement",
+    "C.1 Optimal values of beta and gamma (Table 2)",
+    "C.2 AIC and BIC Calculations (Table 4, Pythia)"
+  ],
+  "sections_skimmed": [
+    "6 Discussion (6.1, 6.2, 6.3)",
+    "References",
+    "A Model Hyperparameters (Table 1)",
+    "B Unigrahams Estimator and B.1 Theoretical Analysis (OPT unigram estimation, not on the Pythia path)",
+    "Table 3 (OPT AIC and BIC)",
+    "Figure 6 (all-parameter plots)"
+  ],
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 1 (page 1, example sentences, read from source)",
+    "Figure 2 (page 5, rendered image of figures/gen-SLOR.pdf)",
+    "Figure 3 (page 5, rendered image of figures/ablation-2.pdf)",
+    "Figure 4 (page 6, rendered image of figures/optimal-beta-gamma-sizes.pdf)"
+  ],
+  "tables_total": 4,
+  "tables_inspected": ["Table 2 (page 13, tables/beta_gamma_values.tex)", "Table 4 (page 13, tables/aic_bic-pythia.tex)"],
+  "code": {
+    "repo": "https://github.com/lindiatjuatja/morcela",
+    "commit": "1897ab59c3c26c7e4de6d6614517d7d4cff2926f",
+    "license": "none: no LICENSE file in the tree (README.md, data/, src/ only); private use only",
+    "files_read": [
+      {"path": "README.md", "lines": 53},
+      {"path": "src/constants.py", "lines": 53},
+      {"path": "src/get_linguistic_inquiry_probs.py", "lines": 188},
+      {"path": "src/linking_functions.py", "lines": 312},
+      {"path": "src/eval_linking_functions.py", "lines": 164},
+      {"path": "src/_utils.py", "lines": 135}
+    ],
+    "data_inspected": [
+      {"path": "data/linguistic_inquiry_data.csv", "what": "header and first 2 rows; 726 lines = 1 header + 725 minimal pairs (1,450 sentences)"},
+      {"path": "data/pile_unigram_logprobs.json", "what": "entry count (80,332 token strings) and first 3 entries"}
+    ]
+  },
+  "excluded": [
+    {"path": "src/estimate_unigrams.py", "reason": "OPT unigram estimation from OPT-30B generations; the Pythia path uses the shipped Pile unigram file instead"},
+    {"path": "figures/nll-beta-corr-size.pdf, figures/opt-params.pdf, figures/pythia-params.pdf", "reason": "Section 5 and appendix figures, outside the reproduced result"},
+    {"path": "OPT results (Figure 2 and 3 right panels, Table 3)", "reason": "the smallest OPT model has 125M parameters and the OPT unigram estimate needs OPT-30B generations; the reproduction uses the Pythia panel"}
+  ],
+  "open_questions": [
+    "Section 3.1 says all eight Pythia sizes from 70M to 12B were tested, but Table 2, Table 4 and Figures 2 and 3 report 9 sizes including 14M. The README says 14M used the deduplicated checkpoint, and src/constants.py maps the other 8 sizes to the standard checkpoints.",
+    "Pythia BOS handling: the Section 3.2 footnote says no BOS token is appended for Pythia and the first token is dropped from p, u and length, but the README says to set --use_bos_token for Pythia. Which setting produced the published numbers?",
+    "Both scripts read ../sprouse_data/sprouse_min_pairs.csv, which is not in the repo; the repo ships data/linguistic_inquiry_data.csv. Is it the same file?",
+    "Both scripts pass help= to click.argument, and eval_linking_functions.py also passes options=. Click 8 may reject these keywords. Not tested: click is not installed here.",
+    "eval_linking_functions.py calls LinkingFunction.add with 5 positional values after the column name, but _fit_slor accepts 4, and results() asks for pos_unigram_coef and length_coef, which SlorParams lacks. The released linking_functions.py may be an older version than the eval script. Not run.",
+    "get_linguistic_inquiry_probs.py stores good_tokens as ' '.join(tokenizer.decode(...)). Read literally, that joins the characters of one decoded string, while the eval script splits on spaces and looks each piece up in the unigram table. Its Pythia filename branch also tests the model object, not model_name. Check both on 2 sentences before relying on the released scripts.",
+    "Cross-validation uses KFold(shuffle=True) with no random_state. Are the reported r values from a single unseeded run, and what is the seed-to-seed spread?",
+    "The inter-group upper bound r = 0.860 needs per-participant ratings. The CSV holds only per-sentence means, so the bound cannot be recomputed here.",
+    "Table 2's caption does not say whether its r values are 5-fold cross-validated means (as the Figure 5 caption says of the correlations) while beta and gamma are fit on all data (as the Figure 4 caption says).",
+    "At Pythia 14M, Table 4 gives AIC -935.6 for MORCELA against -934.8 for MORCELA with beta = 1, so AIC prefers MORCELA; BIC gives -914.5 against -919.0, so BIC prefers beta = 1. The text's 'all but one LM (Pythia-14M)' matches BIC only.",
+    "Table 2 gives r = 0.751 for OPT 350M, but the Figure 2 OPT panel shows MORCELA at 350M near 0.62; the other 6 OPT rows agree with the figure within about 0.01. Possible table typo, outside the reproduced Pythia panel.",
+    "The license or terms of use for the Sprouse, Schutze and Almeida (2013) ratings were not found. Check the original source before any public use of the sentences."
+  ]
+}

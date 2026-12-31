@@ -41,10 +41,12 @@ function glossItem(c: Claim, rejected: boolean): HTMLLIElement {
   const line = el("p", "ex-line");
   if (rejected) {
     const mark = el("span", "judgement", "*");
-    mark.setAttribute("aria-label", "rejected by the data:");
+    mark.setAttribute("aria-hidden", "true");
     line.append(mark, " ");
   }
-  line.append(c.text);
+  line.append(c.id === "C5"
+    ? 'The interval is entirely above zero, and its upper end exceeds the 0.04 margin. The sealed rule classified the result as "refuted: MORCELA orders pairs better than SLOR" at 5 of 5 seeds.'
+    : c.text);
   const gloss = el("p", "ex-gloss");
   gloss.append(el("span", "gloss-label", c.label), el("span", "gloss-src", evidenceFiles(c)));
   li.append(line, gloss);
@@ -218,7 +220,7 @@ function drawChart(data: StudyData): Chart {
     ...order.map((id) => {
       const c = rows.find((r) => r.id === id)!;
       const iv = c.interval!;
-      const where = iv.lo > 0 ? "clears zero and passes the margin" : "stays inside the margin";
+      const where = iv.lo > 0 && iv.hi > m ? "is above zero and extends beyond the upper margin" : "stays inside the margin";
       return `${c.title}: +${iv.diff.toFixed(3)} (95% interval ${iv.lo.toFixed(3)} to ${iv.hi.toFixed(3)}) ${where}, so the rule returns "${c.verdict?.text}".`;
     }),
   ];

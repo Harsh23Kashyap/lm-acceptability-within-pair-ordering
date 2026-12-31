@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Does MORCELA order minimal pairs better than SLOR? A local study</title>
   <meta name="description" content="A local reimplementation and extension of MORCELA, a linking function from language model probabilities to human acceptability judgments, tested inside minimal pairs on Pythia models.">
-  <script type="module" crossorigin src="/lm-acceptability-within-pair-ordering/assets/main-D7Rh0BVt.js"></script>
+  <script type="module" crossorigin src="/lm-acceptability-within-pair-ordering/assets/main-DxHxAvcH.js"></script>
   <link rel="stylesheet" crossorigin href="/lm-acceptability-within-pair-ordering/assets/main-ByJ2E4g_.css">
 </head>
 <body>
@@ -49,9 +49,9 @@
         <h2 id="paper-title">The paper</h2>
         <div class="two-col">
           <div class="reading">
-            <h3>What it set out to do</h3>
+            <h3>Why correct sentence probabilities?</h3>
             <p>When language models are compared with people through sentence probabilities, the length of a sentence and the frequency of its words change those probabilities. People judging acceptability are largely unaffected by either. Earlier comparisons corrected every model by the same fixed amounts. The paper asks how much correction each model needs and estimates it from data.</p>
-            <h3>The method in plain terms</h3>
+            <h3>How MORCELA and SLOR score sentences</h3>
             <p>Each sentence gets three numbers: its summed log probability under the model (p), the summed unigram log probability of its tokens in the Pile (u), and its length in scored tokens (l). SLOR scores (p - u) / l, removing the unigram term in full. MORCELA scores (p - β u + γ) / l and fits β and γ against human acceptability ratings, so a β below 1 means SLOR corrects too much for frequency. Each score is compared with the ratings by Pearson r under cross-validation.</p>
             <p>The paper reports that MORCELA beats SLOR on Pythia and OPT models, that SLOR overcorrects for length and frequency, and that larger models need less correction for frequency, though every model still needs some.</p>
           </div>
@@ -80,7 +80,7 @@
           <h3>The sealed prediction, Pythia 410M</h3>
           <ol class="gloss" data-claims="C4"></ol>
         </div>
-        <h3 class="wide-h">The verdict by scoring setting</h3>
+        <h3 class="wide-h">The result depends on the scoring setup</h3>
         <p class="legend"><span class="judgement" aria-hidden="true">*</span> marks the setting where the data rejected the sealed prediction, the way a linguist marks a sentence speakers reject.</p>
         <div class="stack-grid settings">
           <article class="setting">
@@ -113,7 +113,7 @@
           <div class="reading">
             <ol class="gloss" data-claims="C17"></ol>
             <ul class="plain">
-              <li>The refuted label rests on an interval end just past a 0.04 margin that this study chose itself.</li>
+              <li>The upper end of the interval extends just beyond the study’s chosen 0.04 equivalence margin.</li>
               <li>Pythia only, at four sizes from 14M to 410M, and the development pairs are left out of the cohort.</li>
               <li>The validator does not recompute the sentence-fold r values; those rest on the clean rerun.</li>
               <li>Novelty is not established: no literature search for prior work on within-pair ordering was run.</li>

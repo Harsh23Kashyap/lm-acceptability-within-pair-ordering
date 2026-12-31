@@ -2,6 +2,9 @@
 
 An independent study of "What Goes Into a LM Acceptability Judgment? Rethinking the Impact of Frequency and Length" (Tjuatja, Neubig, Linzen and Hao, NAACL 2025, arXiv 2411.02528v3); not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/lm-acceptability-within-pair-ordering/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/lm-acceptability-within-pair-ordering)
+
 ## The question
 
 The paper shows that MORCELA, a linking function from language-model log probabilities to acceptability ratings, correlates better than SLOR with human ratings. That gain is measured as one Pearson r over all sentences pooled across minimal pairs. This study asks whether the gain comes from ordering the two sentences of a minimal pair better, or only from ranking sentences of different constructions against each other.

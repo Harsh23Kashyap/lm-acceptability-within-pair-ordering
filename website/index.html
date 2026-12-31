@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>Does MORCELA order minimal pairs better than SLOR? A local study</title>
   <meta name="description" content="A local reimplementation and extension of MORCELA, a linking function from language model probabilities to human acceptability judgments, tested inside minimal pairs on Pythia models.">
@@ -21,14 +20,14 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The page reads them from data.json next to this page; check the connection and try again.</p>
+      <p>The saved results could not load. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
           <p class="kicker">A local study of a NAACL 2025 paper by Tjuatja, Neubig, Linzen and Hao</p>
-          <h1 id="question">Does MORCELA's gain over SLOR hold inside a minimal pair?</h1>
+          <h1 id="question">Which score ranks the acceptable sentence higher?</h1>
           <p class="lede">A minimal pair is two sentences that differ in one place, one judged acceptable and the other not. A language model passes a pair when it scores the acceptable sentence higher. The paper compared model scores with human ratings across all sentences at once; this study checks whether the gain also shows inside each pair.</p>
           <h2 class="lead-h">What the paper showed</h2>
           <p>Sentence length and word frequency move a language model's probabilities in ways people mostly ignore. MORCELA learns from the data how much to correct for each, and it tracked human acceptability ratings better than SLOR, which corrects by fixed amounts, across Pythia and OPT models.</p>
